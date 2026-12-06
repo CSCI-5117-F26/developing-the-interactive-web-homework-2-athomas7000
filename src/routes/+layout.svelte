@@ -1,6 +1,7 @@
 <script>
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import { Toaster } from "svelte-sonner";
 
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();

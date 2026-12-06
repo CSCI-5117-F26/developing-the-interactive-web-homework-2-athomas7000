@@ -16,6 +16,9 @@ export const auth = betterAuth({
   },
 
   plugins: [sveltekitCookies(getRequestEvent)],
+  emailAndPassword: {
+  enabled: true
+  },
 
   
 });
