@@ -18,11 +18,21 @@
   Log out
 </Button>
 
-<form>
+<form method="POST" action="?/createTask">
     <label for="task-text">New Task</label>
-    <Input id ="task-text" name ="text"  required/>
-    <Button type="button">Add Task</Button>
+    <Input id="task-text" name ="text"  required/>
+    <Button type="submit">Add Task</Button>
 </form>
 
 
-{data.count}
+{#if data.tasks.length===0}
+<h2>No unfinished tasks </h2>
+{:else}
+  <ul>
+    {#each data.tasks as task}
+      <li><a hre f={`/todo/${task._id.$oid}`}>{task.text}</a></li>
+    {/each}
+
+  
+  </ul>
+{/if}
