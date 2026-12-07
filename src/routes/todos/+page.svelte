@@ -31,7 +31,15 @@
 {:else}
   <ul>
     {#each data.tasks as task}
-      <li><a href={`/todo/${task._id.$oid}`}>{task.text}</a></li>
+      <li>
+        <a class="block truncate underline" href={`/todo/${task._id.$oid}`}>
+          {task.text}
+        </a>
+        <form method="POST" action={'/todo/${task._id.$oid}?/markDone'}>
+          <Button type="submit">Mark Done</Button>
+        
+        </form>
+      </li>
     {/each}
 
   
