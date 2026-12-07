@@ -18,6 +18,7 @@
   Log out
 </Button>
 
+<a href="/done" class="underline">View completed tasks</a>
 <form method="POST" action="?/createTask">
     <label for="task-text">New Task</label>
     <Input id="task-text" name ="text"  required/>
@@ -30,7 +31,7 @@
 {:else}
   <ul>
     {#each data.tasks as task}
-      <li><a hre f={`/todo/${task._id.$oid}`}>{task.text}</a></li>
+      <li><a href={`/todo/${task._id.$oid}`}>{task.text}</a></li>
     {/each}
 
   
