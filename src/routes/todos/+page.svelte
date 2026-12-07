@@ -10,7 +10,7 @@
   let { data } = $props();
 </script>
 
-<h1>To dos</h1>
+<h1>Your To-do list!</h1>
 <Button type="button" onclick={async () => {
   const { error} = await authClient.signOut();
   if(!error)await goto("/", { invalidateAll: true });

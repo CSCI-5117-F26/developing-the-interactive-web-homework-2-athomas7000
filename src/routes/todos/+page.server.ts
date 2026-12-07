@@ -22,8 +22,7 @@ export const load = async ({ locals}) => {
     
 
     const tasks =await todolist.toArray()
-    return{ count: tasks.length,
-    tasks: BSON.EJSON.serialize(tasks)};
+    return{ count: tasks.length,tasks: BSON.EJSON.serialize(tasks)};
     
     
 
