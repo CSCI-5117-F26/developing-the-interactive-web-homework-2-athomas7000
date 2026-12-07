@@ -11,11 +11,12 @@
 <form method="POST" action="?/saveTask">
     <label for="task-text">Task text</label>
     <textarea id="task-text" name="text" value={data.task.text} rows="5" required></textarea>
-
     <Button type="submit">Save</Button>
 </form>
 
-
+<form method="POST" action="?/markDone">
+    <Button type="submit">Mark done</Button>
+</form>
 
 <a href="/todos">Back to to dos</a>
 

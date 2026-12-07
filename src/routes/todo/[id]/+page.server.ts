@@ -65,7 +65,7 @@ export const actions = {
     }
     const result=await getDb().collection("todolist").updateOne(
             {_id: bson_id, ownerId: locals.user.id},
-            
+
             {$set:{text: text.trim()} }
 
 
@@ -80,6 +80,47 @@ export const actions = {
             
         } 
         return {saved:true};
+    },
+
+
+
+    markDone: async({ params,locals }) => {
+    if (!locals.user) {
+        redirect(303, "/");
     }
+
+
+
+
+
+
+    let bson_id;
+    try{
+
+        bson_id=EJSON.deserialize({$oid:params.id});
+    }catch{error(404, 'Not found');
+
+    }
+    const result=await getDb().collection("todolist").updateOne(
+            {_id: bson_id, ownerId: locals.user.id},
+            
+            {$set:{done: true} }
+
+
+
+
+    );
+
+    if (result.matchedCount===0) {
+
+            error(404, 'Not found');
+
+            
+        } 
+        return {saved:true};
+    
+        redirect(303, "/");
+    }
+
 };
   
