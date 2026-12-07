@@ -6,8 +6,18 @@
     let { data } = $props();
 </script>
 
-<h1> <p style="white-space: pre-wrap; overflow-wrap: anywhere;">{data.task.text}</p>
-<a href="/todos">Back to to dos</a></h1>
+
+<h1>Task Details </h1>
+<form method="POST" action="?/saveTask">
+    <label for="task-text">Task text</label>
+    <textarea id="task-text" name="text" value={data.task.text} rows="5" required></textarea>
+
+    <Button type="submit">Save</Button>
+</form>
+
+
+
+<a href="/todos">Back to to dos</a>
 
 <Button type="button" onclick={async () => {
   const { error } = await authClient.signOut();
