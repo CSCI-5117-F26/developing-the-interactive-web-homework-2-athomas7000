@@ -10,7 +10,7 @@
     import * as Dialog from "#lib/components/ui/dialog/index.js";
     import { toast } from "svelte-sonner";
 
-	const session = authClient.useSession();
+	let loginOpen = $state(true);
 
 	
 
@@ -23,21 +23,25 @@
         event.preventDefault();
 
 		const res = await authClient.signIn.email({email, password:pass} )
-		console.log(res)
+		
 		if (res.data) {
 			goto(resolve("/todos"))
 		} else {
 			toast.error(res.error?.message ?? "Login Failed", { position: "top-center" })
 		}
 	}
+    
 </script>
 
-<Dialog.Root open={!$session.isPending} onOpenChange={()=>{goto(resolve("/"))}} >
+<Dialog.Root bind:open={loginOpen}>
+  <Dialog.Trigger class="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+    Sign in
+  </Dialog.Trigger>
 	<Dialog.Content class="sm:max-w-sm">
 		<Dialog.Header>
 
 			<Dialog.Title class="text-2xl">Your To-do list!</Dialog.Title>
-            <Dialog.Description>Sign in to manage your tasks.</Dialog.Description>
+            <Dialog.Description>Sign in through the portal to manage your tasks.</Dialog.Description>
 		</Dialog.Header>
 		<form onsubmit={sign_in}>
 				<FieldGroup>
