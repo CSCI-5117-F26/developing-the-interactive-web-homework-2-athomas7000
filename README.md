@@ -12,14 +12,15 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<https://TODO.com/>
+(https://developing-the-interactive-web-home-silk.vercel.app/)
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: no
+* I completed the challenge task: no
 
 
 ## Any Extra Notes?
+Did everything but the challenge,used chadcn for UI and Styling mainly
 
 Fill in this with anything else you would like us to know about your submission.
