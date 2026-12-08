@@ -1,6 +1,6 @@
 import { redirect,error,fail} from "@sveltejs/kit";
 
-import type { PageServerLoad } from './$types';
+
 import {getDb} from '#lib/mongo.server.js'
 
 import {BSON} from 'mongodb'
@@ -10,7 +10,7 @@ const EJSON=BSON.EJSON;
 
 
 
-export const load: PageServerLoad = async ({ params,locals }) => {
+export const load= async ({ params,locals }) => {
 
 
 
@@ -117,9 +117,7 @@ export const actions = {
 
             
         } 
-        return {saved:true};
-    
-        redirect(303, "/");
+        redirect(303, "/todos");
     }
 
 };
