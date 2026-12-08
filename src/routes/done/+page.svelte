@@ -3,10 +3,19 @@
     import { Button} from "#lib/components/ui/button/index.js";
     import{authClient} from "#lib/auth.client.js";
     import{goto} from "$app/navigation"
+    import * as Card from "#lib/components/ui/card/index.js";
     let { data } = $props();
 </script>
+<main class="mx-auto max-w-3xl space-y-6 px-4 py-8">
+<header class="space-y-3 border-b pb-4">
+  <h1  class="text-2xl font-bold">Your To-do list!</h1>
+    <nav aria-label="Task views" class="flex gap-4 text-sm">
+      <a href="/todos" class="text-muted-foreground hover:underline">Active</a>
+      <a href="/done" aria-current="page" class="font-semibold underline">Completed</a>
+    </nav>
 
-<h1> Completed Tasks</h1>
+
+  </header>
 
 
 {#if data.tasks.length === 0}
@@ -14,11 +23,15 @@
 {:else}
   <ul>
     {#each data.tasks as task}
-      <li>
-        <a class="block truncate underline" href={`/todo/${task._id.$oid}`}>
-          <s>{task.text}</s>
-        </a>
-      </li>
+      <li class="mb-2">
+  <Card.Root class="py-3">
+    <Card.Content>
+      <a class="block truncate underline" href={`/todo/${task._id.$oid}`}>
+        <s>{task.text}</s>
+      </a>
+    </Card.Content>
+  </Card.Root>
+</li>
     {/each}
   </ul>
 {/if}
@@ -30,4 +43,5 @@
   Log out
 </Button>
 
-<a href="/todos">Back to to-dos</a>
+
+</main>
