@@ -12,7 +12,7 @@
 </script>
 <main class="mx-auto max-w-3xl space-y-6 px-4 py-8">
 <header class="space-y-3 border-b pb-4">
-  <h1  class="text-2xl font-bold">Your To-do list!</h1>
+  <h1 class="text-2xl font-bold">{data.userName}’s To-do list!</h1>
     <nav aria-label="Task views" class="flex gap-4 text-sm">
       <a href="/todos" aria-current="page" class="font-semibold underline">Active</a>
       <a href="/done" class="text-muted-foreground hover:underline">Completed</a>

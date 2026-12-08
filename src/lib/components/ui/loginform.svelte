@@ -36,8 +36,8 @@
 	<Dialog.Content class="sm:max-w-sm">
 		<Dialog.Header>
 
-			<Dialog.Title class="text-2xl">Login</Dialog.Title>
-			<Dialog.Description>Enter your email below to login to your account</Dialog.Description>
+			<Dialog.Title class="text-2xl">Your To-do list!</Dialog.Title>
+            <Dialog.Description>Sign in to manage your tasks.</Dialog.Description>
 		</Dialog.Header>
 		<form onsubmit={sign_in}>
 				<FieldGroup>
